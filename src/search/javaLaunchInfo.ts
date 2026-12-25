@@ -211,7 +211,7 @@ function findMainClassInSources(projectPath: string): {mainClass: string | null;
     let mainCandidate: string | null = null;
 
     for (const filePath of javaFiles) {
-        let content = '';
+        let content: string;
         try {
             content = readFileSync(filePath, 'utf-8');
         } catch {
