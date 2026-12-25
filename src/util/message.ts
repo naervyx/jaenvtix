@@ -20,7 +20,7 @@ export const Messages = {
             'This project looks like a Java project, but Java language support is not installed. Jaenvtix can install the Extension Pack for Java and configure the workspace.',
         CONFIGURATION_COMPLETED: 'Java and Maven environment configuration completed.',
         AUTO_CONFIG_PREFERENCE_RESET:
-      'Jaenvtix auto-configuration preference reset for every workspace. Reload the window (or open another workspace) to see the prompt again.',
+            'Jaenvtix auto-configuration preference reset for every workspace. Reload the window (or open another workspace) to see the prompt again.',
         ALL_SELECTED_EXTENSIONS_INSTALLED: 'All selected extensions are already installed.',
         EXTENSIONS_INSTALLED: (count: number) =>
             `${count} extension${count === 1 ? '' : 's'} installed. Reload the window to activate ${count === 1 ? 'it' : 'them'}.`,
