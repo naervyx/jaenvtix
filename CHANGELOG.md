@@ -4,6 +4,29 @@ All notable changes to this extension are documented here.
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-25
+
+Maintenance release: dependency security updates and a refresh of the upstream schema snapshot.
+No new `jaenvtix.*` settings or commands.
+
+### Changed
+- `jdk-utils` 0.6.0 to 0.7.1, the only dependency shipped in the `.vsix`. JDKs installed by mise,
+  by Gradle 8.9 or newer, and by an SDKMAN that came from Homebrew are now found and reused instead
+  of downloaded again. SDKMAN JDKs whose `bin/java` is a symlink into a nested `Contents/Home`
+  (Zulu on macOS) resolve to the real Java home.
+
+### Security
+- Development dependencies updated to clear all 92 advisories reported by `bun audit` (1 critical,
+  43 high, 39 moderate, 9 low). All of them were in build, lint and packaging tools; none was in
+  code shipped to users. `eslint` moves to 10, `@stylistic/eslint-plugin` to 6 and `@vscode/vsce`
+  to 4. `minimatch` is pinned to 11 through `overrides`, because `vsce` and `typescript-eslint`
+  still ask for a 10.x range that has no fixed version.
+
+### Internal
+- Upstream schema snapshot refreshed (#89). The drift includes removals and renames in `redhat.java`
+  and `vmware.vscode-spring-boot`, but Jaenvtix reads and writes none of those keys, so no writer
+  changed.
+
 ## [0.1.0] - 2026-09-07
 
 ### Added
